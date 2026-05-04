@@ -15,6 +15,10 @@
 		selectSession(session.id)
 		await goto(`/sessions?session_name=${encodeURIComponent(session.name)}`)
 	}
+
+	async function createAndOpen() {
+		await activate(createSession())
+	}
 </script>
 
 {#if !isCollapsed}
@@ -26,7 +30,7 @@
 				size="xs2"
 				iconOnly
 				startIcon={{ icon: Plus }}
-				on:click={() => createSession()}
+				on:click={createAndOpen}
 				title="New session"
 			/>
 		</div>
