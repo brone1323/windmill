@@ -1,20 +1,33 @@
 <script lang="ts">
-	import { onDestroy, setContext } from 'svelte'
+	import { onDestroy, onMount, setContext, untrack } from 'svelte'
 	import { Pane, Splitpanes } from 'svelte-splitpanes'
 	import AIChat from '$lib/components/copilot/chat/AIChat.svelte'
 	import { AIChatManager } from '$lib/components/copilot/chat/AIChatManager.svelte'
 	import { workspaceStore } from '$lib/stores'
 	import { loadCopilot } from '$lib/aiStore'
 	import FlowEditorEmbed from './FlowEditorEmbed.svelte'
-	import { findSessionByName } from './sessionState.svelte'
+	import { ensureChatIdsSeeded, findSessionByName } from './sessionState.svelte'
 
 	let { sessionName }: { sessionName: string } = $props()
 
 	const session = $derived(findSessionByName(sessionName))
 
 	const manager = new AIChatManager()
-	manager.historyManager.init()
 	setContext<AIChatManager>('aiChatManager', manager)
+
+	onMount(async () => {
+		await manager.historyManager.init()
+		await ensureChatIdsSeeded(manager.historyManager)
+
+		const s = untrack(() => session)
+		if (!s) return
+		if (s.chatId) {
+			manager.historyManager.setCurrentChatId(s.chatId)
+			await manager.loadPastChat(s.chatId)
+		} else {
+			s.chatId = manager.historyManager.getCurrentChatId()
+		}
+	})
 
 	$effect(() => {
 		if ($workspaceStore) {

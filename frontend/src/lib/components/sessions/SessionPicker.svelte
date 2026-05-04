@@ -3,27 +3,13 @@
 	import { Plus } from 'lucide-svelte'
 	import { twMerge } from 'tailwind-merge'
 	import { goto } from '$lib/navigation'
-	import { workspaceStore } from '$lib/stores'
-	import {
-		createSession,
-		seedFromWorkspace,
-		selectSession,
-		sessionState,
-		type Session
-	} from './sessionState.svelte'
+	import { createSession, selectSession, sessionState, type Session } from './sessionState.svelte'
 
 	interface Props {
 		isCollapsed?: boolean
 	}
 
 	let { isCollapsed = false }: Props = $props()
-
-	$effect(() => {
-		const ws = $workspaceStore
-		if (ws && !sessionState.seeded) {
-			seedFromWorkspace(ws)
-		}
-	})
 
 	async function activate(session: Session) {
 		selectSession(session.id)

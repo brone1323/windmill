@@ -69,6 +69,10 @@ export default class HistoryManager {
 		return this.currentChatId
 	}
 
+	setCurrentChatId(id: string) {
+		this.currentChatId = id
+	}
+
 	getPastChats() {
 		return this.pastChats
 	}
