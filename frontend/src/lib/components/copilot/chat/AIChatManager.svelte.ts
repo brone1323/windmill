@@ -78,7 +78,7 @@ function isWorkspacePath(path: string | undefined): path is string {
 	return path?.startsWith('f/') === true || path?.startsWith('u/') === true
 }
 
-class AIChatManager {
+export class AIChatManager {
 	contextManager = new ContextManager()
 	historyManager = new HistoryManager()
 	abortController: AbortController | undefined = undefined
@@ -235,7 +235,8 @@ class AIChatManager {
 		return {
 			kind: 'script',
 			path: workspacePath,
-			deployed: workspacePath !== undefined && this.scriptEditorOptions?.lastDeployedCode !== undefined
+			deployed:
+				workspacePath !== undefined && this.scriptEditorOptions?.lastDeployedCode !== undefined
 		}
 	}
 
