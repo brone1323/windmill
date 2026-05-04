@@ -29,6 +29,7 @@
 		| undefined = $state(undefined)
 	let loading = $state(true)
 	let notFound = $state(false)
+	let selectedId = $state('settings-metadata')
 
 	async function loadFlow(workspace: string, flowPath: string) {
 		loading = true
@@ -67,6 +68,7 @@
 		{flowStateStore}
 		initialPath={path}
 		newFlow={false}
+		{selectedId}
 		{loading}
 		bind:savedFlow
 	/>
