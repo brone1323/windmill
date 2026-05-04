@@ -48,7 +48,9 @@
 		headerRight,
 		disabled = false,
 		disabledMessage = '',
-		suggestions = []
+		suggestions = [],
+		hideInputBorder = false,
+		hideHeader = false
 	}: {
 		messages: DisplayMessage[]
 		pastChats: { id: string; title: string }[]
@@ -66,6 +68,8 @@
 		disabled?: boolean
 		disabledMessage?: string
 		suggestions?: string[]
+		hideInputBorder?: boolean
+		hideHeader?: boolean
 	} = $props()
 
 	let aiChatInput: AIChatInput | undefined = $state()
@@ -116,80 +120,82 @@
 </script>
 
 <div class="flex flex-col h-full">
-	<div
-		class="flex flex-row items-center justify-between gap-2 p-2 border-b border-gray-200 dark:border-gray-600"
-	>
-		<div class="flex flex-row items-center gap-2">
-			{@render headerLeft?.()}
-			<p class="text-sm font-semibold">Chat</p>
-		</div>
-		<div class="flex flex-row items-center gap-2">
-			<Popover>
-				{#snippet trigger()}
-					<Button
-						on:click={() => {}}
-						title="History"
-						size="md"
-						btnClasses="!p-1"
-						startIcon={{ icon: HistoryIcon }}
-						iconOnly
-						variant="border"
-						color="light"
-						propagateEvent
-					/>
-				{/snippet}
-				{#snippet content({ close })}
-					<div class="p-1 overflow-y-auto max-h-[300px]">
-						{#if pastChats.length === 0}
-							<div class="text-center text-primary text-xs">No history</div>
-						{:else}
-							<div class="flex flex-col">
-								{#each pastChats as chat (chat.id)}
-									<button
-										class="text-left flex flex-row items-center gap-2 justify-between hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md p-1"
-										onclick={() => {
-											loadPastChat(chat.id)
-											close()
-										}}
-									>
-										<div
-											class="text-xs font-medium w-48 text-ellipsis overflow-hidden whitespace-nowrap flex-1"
-											title={chat.title}
-										>
-											{chat.title}
-										</div>
-										<Button
-											iconOnly
-											size="xs2"
-											btnClasses="!p-1"
-											variant="default"
-											startIcon={{ icon: X }}
-											on:click={() => {
-												deletePastChat(chat.id)
+	{#if !hideHeader}
+		<div
+			class="flex flex-row items-center justify-between gap-2 p-2 border-b border-gray-200 dark:border-gray-600"
+		>
+			<div class="flex flex-row items-center gap-2">
+				{@render headerLeft?.()}
+				<p class="text-sm font-semibold">Chat</p>
+			</div>
+			<div class="flex flex-row items-center gap-2">
+				<Popover>
+					{#snippet trigger()}
+						<Button
+							on:click={() => {}}
+							title="History"
+							size="md"
+							btnClasses="!p-1"
+							startIcon={{ icon: HistoryIcon }}
+							iconOnly
+							variant="border"
+							color="light"
+							propagateEvent
+						/>
+					{/snippet}
+					{#snippet content({ close })}
+						<div class="p-1 overflow-y-auto max-h-[300px]">
+							{#if pastChats.length === 0}
+								<div class="text-center text-primary text-xs">No history</div>
+							{:else}
+								<div class="flex flex-col">
+									{#each pastChats as chat (chat.id)}
+										<button
+											class="text-left flex flex-row items-center gap-2 justify-between hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md p-1"
+											onclick={() => {
+												loadPastChat(chat.id)
+												close()
 											}}
-										/>
-									</button>
-								{/each}
-							</div>
-						{/if}
-					</div>
-				{/snippet}
-			</Popover>
-			<Button
-				title="New chat"
-				on:click={() => {
-					saveAndClear()
-				}}
-				size="md"
-				btnClasses="!p-1"
-				startIcon={{ icon: Plus }}
-				iconOnly
-				variant="border"
-				color="light"
-			/>
-			{@render headerRight?.()}
+										>
+											<div
+												class="text-xs font-medium w-48 text-ellipsis overflow-hidden whitespace-nowrap flex-1"
+												title={chat.title}
+											>
+												{chat.title}
+											</div>
+											<Button
+												iconOnly
+												size="xs2"
+												btnClasses="!p-1"
+												variant="default"
+												startIcon={{ icon: X }}
+												on:click={() => {
+													deletePastChat(chat.id)
+												}}
+											/>
+										</button>
+									{/each}
+								</div>
+							{/if}
+						</div>
+					{/snippet}
+				</Popover>
+				<Button
+					title="New chat"
+					on:click={() => {
+						saveAndClear()
+					}}
+					size="md"
+					btnClasses="!p-1"
+					startIcon={{ icon: Plus }}
+					iconOnly
+					variant="border"
+					color="light"
+				/>
+				{@render headerRight?.()}
+			</div>
 		</div>
-	</div>
+	{/if}
 	{#if messages.length === 0}
 		<span class="text-2xs text-gray-500 dark:text-gray-400 text-center px-2 my-2"
 			>You can use {getModifierKey()}L to open or close this chat, and {getModifierKey()}K in the
@@ -224,7 +230,7 @@
 		</div>
 	{/if}
 
-	<div class:border-t={messages.length > 0} class="relative">
+	<div class:border-t={messages.length > 0 && !hideInputBorder} class="relative">
 		{#if aiChatManager.loading}
 			<div class="absolute -top-10 w-full flex flex-row justify-center">
 				<Button

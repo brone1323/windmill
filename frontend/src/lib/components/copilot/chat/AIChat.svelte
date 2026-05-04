@@ -15,6 +15,11 @@
 	import { SUPPORTED_CHAT_SCRIPT_LANGUAGES } from './script/core'
 	import { copilotInfo, copilotSessionModel } from '$lib/aiStore'
 
+	let {
+		hideInputBorder = false,
+		hideHeader = false
+	}: { hideInputBorder?: boolean; hideHeader?: boolean } = $props()
+
 	const isAdmin = $derived($userStore?.is_admin || $userStore?.is_super_admin)
 	const hasCopilot = $derived($copilotInfo.enabled)
 	const disabled = $derived(
@@ -136,4 +141,6 @@
 	{disabled}
 	{disabledMessage}
 	{suggestions}
+	{hideInputBorder}
+	{hideHeader}
 ></AIChatDisplay>
