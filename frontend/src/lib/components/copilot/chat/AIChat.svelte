@@ -17,8 +17,13 @@
 
 	let {
 		hideInputBorder = false,
-		hideHeader = false
-	}: { hideInputBorder?: boolean; hideHeader?: boolean } = $props()
+		hideHeader = false,
+		emptyHint
+	}: {
+		hideInputBorder?: boolean
+		hideHeader?: boolean
+		emptyHint?: import('svelte').Snippet
+	} = $props()
 
 	const isAdmin = $derived($userStore?.is_admin || $userStore?.is_super_admin)
 	const hasCopilot = $derived($copilotInfo.enabled)
@@ -143,4 +148,5 @@
 	{suggestions}
 	{hideInputBorder}
 	{hideHeader}
+	{emptyHint}
 ></AIChatDisplay>

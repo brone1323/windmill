@@ -7,7 +7,7 @@
 	import { AIChatManager, AIMode } from '$lib/components/copilot/chat/AIChatManager.svelte'
 	import { workspaceStore } from '$lib/stores'
 	import { loadCopilot } from '$lib/aiStore'
-	import { FolderOpen } from 'lucide-svelte'
+	import { PanelRightOpen } from 'lucide-svelte'
 	import WorkspaceFilePicker from '$lib/components/WorkspaceFilePicker.svelte'
 	import FlowEditorEmbed from './FlowEditorEmbed.svelte'
 	import {
@@ -66,6 +66,19 @@
 	<div class="p-8 text-secondary text-sm">Session not found: {sessionName}</div>
 {:else}
 	{@const hasEditor = session.target?.kind === 'flow'}
+
+	{#snippet sessionEmptyHint()}
+		{#if !hasEditor}
+			<span
+				class="text-2xs text-tertiary text-center px-4 my-2 inline-flex items-center justify-center gap-1 flex-wrap"
+			>
+				Open an editor on the top right
+				<PanelRightOpen class="inline-block w-3.5 h-3.5" />
+				to work on a flow
+			</span>
+		{/if}
+	{/snippet}
+
 	<Splitpanes horizontal={false} class="flex-1 min-h-0 splitter-hidden">
 		<Pane
 			size={hasEditor ? 50 : 100}
@@ -94,8 +107,8 @@
 							}}
 						>
 							{#snippet trigger()}
-								<Button variant="default" unifiedSize="xs" startIcon={{ icon: FolderOpen }}>
-									Open file
+								<Button variant="default" unifiedSize="xs" startIcon={{ icon: PanelRightOpen }}>
+									Open editor
 								</Button>
 							{/snippet}
 						</WorkspaceFilePicker>
@@ -104,7 +117,7 @@
 			</header>
 			<div class="flex-1 min-h-0 w-full max-w-3xl mx-auto flex flex-col">
 				<div class="flex-1 min-h-0">
-					<AIChat hideInputBorder hideHeader />
+					<AIChat hideInputBorder hideHeader emptyHint={sessionEmptyHint} />
 				</div>
 			</div>
 		</Pane>

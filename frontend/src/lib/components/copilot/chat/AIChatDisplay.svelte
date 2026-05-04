@@ -50,7 +50,8 @@
 		disabledMessage = '',
 		suggestions = [],
 		hideInputBorder = false,
-		hideHeader = false
+		hideHeader = false,
+		emptyHint
 	}: {
 		messages: DisplayMessage[]
 		pastChats: { id: string; title: string }[]
@@ -70,6 +71,7 @@
 		suggestions?: string[]
 		hideInputBorder?: boolean
 		hideHeader?: boolean
+		emptyHint?: Snippet
 	} = $props()
 
 	let aiChatInput: AIChatInput | undefined = $state()
@@ -197,10 +199,14 @@
 		</div>
 	{/if}
 	{#if messages.length === 0}
-		<span class="text-2xs text-gray-500 dark:text-gray-400 text-center px-2 my-2"
-			>You can use {getModifierKey()}L to open or close this chat, and {getModifierKey()}K in the
-			script editor to modify selected lines.</span
-		>
+		{#if emptyHint}
+			{@render emptyHint()}
+		{:else}
+			<span class="text-2xs text-gray-500 dark:text-gray-400 text-center px-2 my-2"
+				>You can use {getModifierKey()}L to open or close this chat, and {getModifierKey()}K in the
+				script editor to modify selected lines.</span
+			>
+		{/if}
 	{/if}
 
 	{#if messages.length > 0}
