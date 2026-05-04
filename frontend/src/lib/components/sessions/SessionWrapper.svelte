@@ -3,9 +3,12 @@
 	import { Pane, Splitpanes } from 'svelte-splitpanes'
 	import AIChat from '$lib/components/copilot/chat/AIChat.svelte'
 	import EditableInput from '$lib/components/common/EditableInput.svelte'
+	import { Button } from '$lib/components/common'
 	import { AIChatManager, AIMode } from '$lib/components/copilot/chat/AIChatManager.svelte'
 	import { workspaceStore } from '$lib/stores'
 	import { loadCopilot } from '$lib/aiStore'
+	import { FolderOpen } from 'lucide-svelte'
+	import WorkspaceFilePicker from '$lib/components/WorkspaceFilePicker.svelte'
 	import FlowEditorEmbed from './FlowEditorEmbed.svelte'
 	import {
 		ensureChatIdsSeeded,
@@ -80,6 +83,24 @@
 					class="text-sm font-semibold"
 					inputClass="!text-sm !font-semibold"
 				/>
+				{#if !session.target}
+					<div class="ml-auto">
+						<WorkspaceFilePicker
+							onPick={(pick) => {
+								if (!session) return
+								session.target = { kind: pick.kind, path: pick.path }
+								if (!session.summary && pick.summary) session.summary = pick.summary
+								persistSessions()
+							}}
+						>
+							{#snippet trigger()}
+								<Button variant="default" unifiedSize="xs" startIcon={{ icon: FolderOpen }}>
+									Open file
+								</Button>
+							{/snippet}
+						</WorkspaceFilePicker>
+					</div>
+				{/if}
 			</header>
 			<div class="flex-1 min-h-0 w-full max-w-3xl mx-auto flex flex-col">
 				<div class="flex-1 min-h-0">
