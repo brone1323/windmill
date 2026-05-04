@@ -329,6 +329,9 @@
 	}
 
 	let devOnly = $derived(page.url.pathname.startsWith(base + '/scripts/dev'))
+	// Sessions own their own chat pane; suppress the global Ask-AI chat on the /sessions route
+	// so it doesn't render a second chat overlay on top of the session.
+	let inSessionRoute = $derived(page.url.pathname.startsWith(base + '/sessions'))
 
 	async function loadDefaultScripts(workspace: string, user: UserExt | undefined) {
 		if (!user?.operator) {
@@ -826,6 +829,7 @@
 			<AiChatLayout
 				{children}
 				noPadding={devOnly}
+				disableAi={inSessionRoute}
 				{isCollapsed}
 				onMenuOpen={() => {
 					menuOpen = true
