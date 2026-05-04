@@ -88,7 +88,7 @@
 			<header class="flex flex-row items-center gap-2 px-4 py-2 shrink-0">
 				<EditableInput
 					value={session.summary ?? ''}
-					placeholder={session.name}
+					placeholder="Untitled session"
 					onSave={(v) => {
 						session.summary = v
 						persistSessions()
